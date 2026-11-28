@@ -1,0 +1,13 @@
+{
+    "version": "1.0",
+    "name": "first",
+    "hooks": {
+        "UserPromptSubmit": [
+            {
+                "type":"command",
+                "command": "python .scripts/process-prompt.py",
+                "cwd": ".github/hooks"
+            }
+        ] 
+    }
+}
