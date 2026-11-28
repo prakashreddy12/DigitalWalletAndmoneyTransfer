@@ -105,7 +105,7 @@ if (Test-Path -Path "$MAVEN_HOME" -PathType Container) {
   exit $?
 }
 
-if (!$distributionUrlNameMain -or ($distributionUrlName -eq $distributionUrlNameMain)) {
+if (! $distributionUrlNameMain -or ($distributionUrlName -eq $distributionUrlNameMain)) {
   Write-Error "distributionUrl is not valid, must end with *-bin.zip, but found $distributionUrl"
 }
 
@@ -142,7 +142,7 @@ if ($distributionSha256Sum) {
   }
   Import-Module $PSHOME\Modules\Microsoft.PowerShell.Utility -Function Get-FileHash
   if ((Get-FileHash "$TMP_DOWNLOAD_DIR/$distributionUrlName" -Algorithm SHA256).Hash.ToLower() -ne $distributionSha256Sum) {
-    Write-Error "Error: Failed to validate Maven distribution SHA-256. If you updated the version, update the checksum in maven-wrapper.properties."
+    Write-Error "Error: Failed to validate Maven distribution SHA-256, your Maven distribution might be compromised. If you updated the version, you need to update the specified distributionSha256Sum property."
   }
 }
 
@@ -170,7 +170,7 @@ if (!$actualDistributionDir) {
 }
 
 if (!$actualDistributionDir) {
-  Write-Error "Could not find Maven distribution directory"
+  Write-Error "Could not find Maven distribution directory in extracted archive"
 }
 
 Write-Verbose "Found extracted Maven distribution directory: $actualDistributionDir"
